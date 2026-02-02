@@ -4,10 +4,14 @@ import Encouragement from '@/components/Encouragement';
 import ReminderForm from '@/components/ReminderForm';
 import ReminderList from '@/components/ReminderList';
 import { useReminders } from '@/hooks/useReminders';
+import { useReminderNotifications } from '@/hooks/useReminderNotifications';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const Index = () => {
   const { reminders, loading, addReminder, toggleComplete, removeReminder } = useReminders();
+  
+  // Check for notifications when reminders arrive
+  useReminderNotifications();
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
